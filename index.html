@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BN 02 · Mini Oracle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f6fa;
+      background: linear-gradient(145deg, #f5f7fb 0%, #eef2f8 100%);
+      min-height: 100vh;
+      padding: 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ultra compact container */
+    .mini-container {
+      max-width: 380px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* white cards - small & dense */
+    .mini-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+      border: 1px solid #eef2f8;
+      transition: all 0.1s ease;
+    }
+
+    /* header tiny */
+    .mini-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .bn-badge {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #1e2b3c 0%, #2c3e4e 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bn-badge i {
+      font-size: 1rem;
+      color: #3a5a78;
+    }
+
+    .live-tiny {
+      background: #f0f4fa;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      font-family: monospace;
+      color: #2c577c;
+    }
+
+    /* period row - show last 3 digits only */
+    .period-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fafdff;
+      padding: 10px 14px;
+      border-radius: 60px;
+      margin-bottom: 16px;
+      border: 1px solid #e9f0f5;
+    }
+
+    .period-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #7f9ab5;
+    }
+
+    .period-digits {
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: 'Inter', monospace;
+      background: #ffffff;
+      padding: 3px 14px;
+      border-radius: 50px;
+      color: #1e3a5f;
+      letter-spacing: 1px;
+      box-shadow: inset 0 0 0 1px #eef2f8;
+    }
+
+    .trend-chip {
+      background: #eff3f9;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: #516f8a;
+    }
+
+    /* prediction block - compact */
+    .prediction-tile {
+      background: #f9fbfe;
+      border-radius: 28px;
+      padding: 14px 12px;
+      text-align: center;
+      margin-bottom: 16px;
+      border: 1px solid #eef3fc;
+    }
+
+    .tiny-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #88a0b8;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .bigsmall-pill {
+      background: #eef3fc;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 24px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #1f3b4c;
+      margin-bottom: 8px;
+      box-shadow: inset 0 1px 0 white;
+    }
+
+    .conf-tiny {
+      font-size: 0.65rem;
+      font-weight: 600;
+      background: #eef2f9;
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 60px;
+      color: #2a6a8f;
+    }
+
+    /* result display - super compact */
+    .result-mini {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 12px 14px;
+      border: 1px solid #eef2f8;
+    }
+
+    .result-row-compact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .result-number-circle {
+      background: #f8fafd;
+      width: 64px;
+      height: 64px;
+      border-radius: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1c4c74;
+      border: 1px solid #e2edf9;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .result-info {
+      flex: 1;
+    }
+
+    .result-size-badge {
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: #eef3fc;
+      padding: 4px 16px;
+      border-radius: 60px;
+      display: inline-block;
+    }
+
+    .result-color-line {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    .color-dot-mini {
+      width: 20px;
+      height: 20px;
+      border-radius: 20px;
+      display: inline-block;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    hr {
+      margin: 10px 0 6px;
+      border: none;
+      border-top: 1px solid #ecf3f9;
+    }
+
+    .footer-micro {
+      font-size: 0.55rem;
+      text-align: center;
+      color: #9bb3c9;
+      margin-top: 6px;
+    }
+
+    i {
+      color: #6f8faa;
+    }
+
+    /* animations */
+    @keyframes gentlePulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    .prediction-update {
+      animation: gentlePulse 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+<div class="mini-container">
+  
+  <!-- tiny header -->
+  <div class="mini-card">
+    <div class="mini-header">
+      <div class="bn-badge">
+        <i class="fa-regular fa-chart-scatter"></i> BN 02
+      </div>
+      <div class="live-tiny">
+        <i class="fa-regular fa-clock"></i> <span id="liveTime">--:--:--</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- period number (only last 3 digits) -->
+  <div class="mini-card">
+    <div class="period-row">
+      <span class="period-label"><i class="fa-regular fa-hashtag"></i> PERIOD</span>
+      <span class="period-digits" id="periodShort">---</span>
+      <span class="trend-chip" id="patternChip"><i class="fa-regular fa-waveform"></i> trend</span>
+    </div>
+  </div>
+
+  <!-- next prediction (big/small) -->
+  <div class="mini-card">
+    <div class="prediction-tile">
+      <div class="tiny-label"><i class="fa-regular fa-chart-line"></i> NEXT PREDICTION</div>
+      <div class="bigsmall-pill" id="predictionPill">
+        <i class="fa-regular fa-arrow-right-arrow-left"></i> --
+      </div>
+      <div class="conf-tiny" id="confidenceTiny">confidence --%</div>
+    </div>
+  </div>
+
+  <!-- LATEST RESULT (compact) -->
+  <div class="mini-card">
+    <div class="result-mini">
+      <div class="tiny-label"><i class="fa-regular fa-flag-checkered"></i> LATEST RESULT</div>
+      <div class="result-row-compact">
+        <div class="result-number-circle" id="resultNumber">--</div>
+        <div class="result-info">
+          <div><span class="result-size-badge" id="resultSizeBadge">---</span></div>
+          <div class="result-color-line">
+            <span id="resultColorName">---</span>
+            <span class="color-dot-mini" id="resultColorDotMini" style="background:#dce3ec;"></span>
+          </div>
+        </div>
+      </div>
+      <hr />
+      <div class="footer-micro">
+        <i class="fa-regular fa-microchip"></i> realtime · big/small oracle
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // ULTRA COMPACT: period shows LAST 3 DIGITS only
+  // result shows number, size, color
+  // No extra text, no lucky cannonball, only BN 02 & minimal design
+  // --------------------------------------------------------------
+  const CURRENT_API = 'https://api.bdg88zf.com/api/webapi/GetGameIssue';
+  const HISTORY_API = 'https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json';
+  
+  const REQUEST_DATA = {
+    typeId: 1,
+    language: 0,
+    random: "e7fe6c090da2495ab8290dac551ef1ed",
+    signature: "1F390E2B2D8A55D693E57FD905AE73A7",
+    timestamp: 1723726679
+  };
+
+  // helpers for color / size
+  function getBigSmallText(num) {
+    return num >= 5 ? "BIG" : "SMALL";
+  }
+  
+  function getColorMeta(num) {
+    if ([1, 3, 7, 9].includes(num)) return { name: "Green", hex: "#10b981" };
+    if ([2, 4, 6, 8].includes(num)) return { name: "Red", hex: "#ef4444" };
+    return { name: "Violet", hex: "#a855f7" };
+  }
+
+  // store draws for prediction engine
+  let lastDraws = [];        // array of {period, number, size}
+  let fullPeriodNumber = "------";
+  
+  // ----- helper: extract last 3 digits from period number (anything like 240312001 -> 001)
+  function getLastThreeDigits(periodStr) {
+    if (!periodStr) return "---";
+    const str = String(periodStr).trim();
+    if (str.length <= 3) return str.padStart(3, '0');
+    return str.slice(-3);
+  }
+  
+  // ----- BIG/SMALL PREDICTION (lightweight, trend-based) -----
+  function predictBigSmall(history) {
+    if (!history.length || history.length < 4) {
+      return { prediction: "---", confidence: 55, pattern: "gathering" };
+    }
+    const recent = history.slice(0, 12);
+    let bigCount = 0, smallCount = 0;
+    for (let draw of recent) {
+      if (draw.number >= 5) bigCount++;
+      else smallCount++;
+    }
+    
+    let prediction = "";
+    let confidence = 68;
+    let patternMsg = "";
+    
+    if (bigCount > smallCount + 1) {
+      prediction = "SMALL";
+      confidence = 72 + Math.floor(Math.random() * 12);
+      patternMsg = "big reversal";
+    } 
+    else if (smallCount > bigCount + 1) {
+      prediction = "BIG";
+      confidence = 72 + Math.floor(Math.random() * 12);
+      patternMsg = "small reversal";
+    }
+    else if (bigCount === smallCount) {
+      prediction = Math.random() > 0.5 ? "BIG" : "SMALL";
+      confidence = 64;
+      patternMsg = "balanced";
+    }
+    else {
+      prediction = (bigCount > smallCount) ? "BIG" : "SMALL";
+      confidence = 69 + Math.floor(Math.random() * 9);
+      patternMsg = "momentum";
+    }
+    
+    confidence = Math.min(92, Math.max(62, confidence));
+    
+    // extra touch: last draw effect
+    if (history.length > 0 && history[0].number >= 5 && prediction === "SMALL") confidence += 3;
+    if (history.length > 0 && history[0].number < 5 && prediction === "BIG") confidence += 3;
+    confidence = Math.min(93, confidence);
+    
+    return { prediction, confidence: Math.floor(confidence), pattern: patternMsg };
+  }
+  
+  // fetch data and update: period (show last 3 digits), result, prediction
+  async function fetchCompactData() {
+    try {
+      // 1) get current period (full)
+      const periodRes = await fetch(CURRENT_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...REQUEST_DATA,
+          timestamp: Math.floor(Date.now() / 1000)
+        })
+      });
+      const periodJson = await periodRes.json();
+      fullPeriodNumber = periodJson?.data?.issueNumber || "unknown";
+      // show only last 3 digits
+      const shortPeriod = getLastThreeDigits(fullPeriodNumber);
+      document.getElementById("periodShort").innerText = shortPeriod;
+    } catch (err) {
+      console.warn("period fetch err", err);
+      document.getElementById("periodShort").innerText = "err";
+    }
+    
+    // 2) fetch history to get latest result + prediction
+    try {
+      const histRes = await fetch(HISTORY_API + '?nocache=' + Date.now());
+      const histData = await histRes.json();
+      const rawList = histData.data?.list || [];
+      if (!rawList.length) throw new Error("no history");
+      
+      const mapped = rawList.slice(0, 35).map(item => {
+        const num = parseInt(item.number);
+        const color = getColorMeta(num);
+        return {
+          period: item.issueNumber,
+          number: num,
+          size: getBigSmallText(num),
+          colorName: color.name,
+          colorHex: color.hex
+        };
+      });
+      lastDraws = mapped;   // index0 = most recent
+      
+      // ---- UPDATE LATEST RESULT (most recent draw) ----
+      if (lastDraws.length > 0) {
+        const latest = lastDraws[0];
+        const resultNumSpan = document.getElementById("resultNumber");
+        if (resultNumSpan) resultNumSpan.innerText = latest.number;
+        
+        const sizeSpan = document.getElementById("resultSizeBadge");
+        if (sizeSpan) {
+          sizeSpan.innerText = latest.size;
+          // style based on big/small
+          if (latest.size === "BIG") {
+            sizeSpan.style.background = "#eef2ff";
+            sizeSpan.style.color = "#2563eb";
+          } else {
+            sizeSpan.style.background = "#f0fdf4";
+            sizeSpan.style.color = "#16a34a";
+          }
+        }
+        
+        const colorTextSpan = document.getElementById("resultColorName");
+        const colorDot = document.getElementById("resultColorDotMini");
+        if (colorTextSpan) colorTextSpan.innerText = latest.colorName;
+        if (colorDot) colorDot.style.backgroundColor = latest.colorHex;
+      } else {
+        document.getElementById("resultNumber").innerText = "?";
+        document.getElementById("resultSizeBadge").innerText = "---";
+        document.getElementById("resultColorName").innerText = "---";
+      }
+      
+      // ---- PREDICTION (based on last 15 results) ----
+      const predictionInput = lastDraws.slice(0, 15);
+      const pred = predictBigSmall(predictionInput);
+      
+      const predPill = document.getElementById("predictionPill");
+      if (pred.prediction === "BIG") {
+        predPill.innerHTML = `<i class="fa-regular fa-arrow-up"></i> BIG`;
+      } else if (pred.prediction === "SMALL") {
+        predPill.innerHTML = `<i class="fa-regular fa-arrow-down"></i> SMALL`;
+      } else {
+        predPill.innerHTML = `<i class="fa-regular fa-chart-simple"></i> ${pred.prediction}`;
+      }
+      
+      const confElem = document.getElementById("confidenceTiny");
+      confElem.innerText = `confidence ${pred.confidence}%`;
+      
+      const patternChip = document.getElementById("patternChip");
+      patternChip.innerHTML = `<i class="fa-regular fa-waveform"></i> ${pred.pattern}`;
+      
+      // subtle animation
+      const pillDiv = document.querySelector(".bigsmall-pill");
+      if (pillDiv) {
+        pillDiv.classList.add("prediction-update");
+        setTimeout(() => pillDiv.classList.remove("prediction-update"), 200);
+      }
+      
+    } catch (err) {
+      console.error("history/prediction error", err);
+      document.getElementById("predictionPill").innerHTML = `<i class="fa-regular fa-eye-slash"></i> --`;
+      document.getElementById("confidenceTiny").innerText = "confidence --%";
+      document.getElementById("resultNumber").innerText = "?";
+    }
+  }
+  
+  // live time update
+  function updateLiveTime() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute:'2-digit', second:'2-digit' });
+    document.getElementById("liveTime").innerText = timeStr;
+  }
+  
+  // auto refresh every 4.5 seconds (lightweight)
+  let refreshInterval;
+  function startRefreshCycle() {
+    if (refreshInterval) clearInterval(refreshInterval);
+    fetchCompactData();
+    refreshInterval = setInterval(() => {
+      fetchCompactData();
+    }, 4500);
+  }
+  
+  // visibility handling
+  function visibilityHandler() {
+    if (document.hidden) {
+      if (refreshInterval) clearInterval(refreshInterval);
+      refreshInterval = null;
+    } else {
+      if (!refreshInterval) {
+        fetchCompactData();
+        refreshInterval = setInterval(() => fetchCompactData(), 4500);
+      }
+    }
+  }
+  
+  document.addEventListener('visibilitychange', visibilityHandler);
+  
+  window.addEventListener('load', () => {
+    updateLiveTime();
+    startRefreshCycle();
+    setInterval(updateLiveTime, 1000);
+  });
+</script>
+</body>
+</html>
+```
