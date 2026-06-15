@@ -1,582 +1,482 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
-  <title>BN LAST KING • UMBRA EDITION</title>
+  <title>BN LAST KING • PURE WHITE</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <style>
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     body {
-      background: linear-gradient(145deg, #0b1120 0%, #111827 100%);
-      font-family: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      padding: 20px 16px 40px;
+      background: #f8fafc;
+      background-image: radial-gradient(circle at 10% 20%, rgba(0, 255, 0, 0.03) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(0, 180, 0, 0.04) 0%, transparent 45%);
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: #0f172a;
+      padding: 18px 12px 30px;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-    }
-
-    /* ambient glow orbs */
-    body::before {
-      content: "";
-      position: fixed;
-      top: 20%;
-      left: -10%;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.25), transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      bottom: 10%;
-      right: -5%;
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.2), transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
     }
 
     .container {
-      max-width: 540px;
+      max-width: 500px;
       width: 100%;
       margin: 0 auto;
-      background: rgba(15, 25, 35, 0.65);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 48px;
-      padding: 24px 20px 32px;
-      box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: all 0.3s ease;
-      position: relative;
-      z-index: 2;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: #ffffff;
+      border-radius: 36px;
+      padding: 20px 16px 28px;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.08), 0 8px 18px rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 200, 0, 0.15);
     }
 
-    /* modern title with gradient */
-    .title-block {
-      text-align: center;
-      margin-bottom: 24px;
-      position: relative;
-    }
-
-    .title-main {
-      font-size: 1.9rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #E0E7FF, #A5F3FC, #C084FC);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      letter-spacing: -0.3px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    }
-
-    .title-main i {
-      background: none;
-      -webkit-background-clip: unset;
-      background-clip: unset;
-      color: #c084fc;
-      font-size: 1.8rem;
-    }
-
-    .title-badge {
-      background: rgba(255,255,240,0.05);
-      backdrop-filter: blur(4px);
-      border-radius: 60px;
-      padding: 4px 12px;
-      font-size: 0.7rem;
-      font-weight: 500;
-      display: inline-block;
-      margin-top: 8px;
-      color: #94a3b8;
-      letter-spacing: 1px;
-    }
-
-    /* prediction glass card */
-    .glass-card {
-      background: rgba(18, 25, 40, 0.7);
-      backdrop-filter: blur(12px);
-      border-radius: 32px;
-      padding: 22px 20px;
-      margin: 20px 0;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.3);
-      transition: all 0.25s;
-    }
-
-    .period-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .period-label-new {
-      font-weight: 600;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #a5b4fc;
-      background: rgba(139, 92, 246, 0.2);
-      padding: 4px 14px;
-      border-radius: 40px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .period-input-new {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 28px;
-      padding: 12px 18px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      width: 140px;
-      text-align: center;
-      font-family: monospace;
-      letter-spacing: 1px;
-      outline: none;
-      transition: all 0.2s;
-    }
-
-    .period-input-new:focus {
-      border-color: #818cf8;
-      box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.3);
-    }
-
-    .prediction-glow {
-      text-align: center;
-      margin: 20px 0 12px;
-    }
-
-    .prediction-big {
-      font-size: 64px;
-      font-weight: 800;
-      background: linear-gradient(125deg, #f0f9ff, #c7d2fe, #fbcfe8);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      letter-spacing: 2px;
-      text-shadow: 0 0 10px rgba(167, 139, 250, 0.3);
-    }
-
-    .opposite-pill {
-      background: rgba(6, 182, 212, 0.18);
-      backdrop-filter: blur(4px);
-      border-radius: 60px;
-      padding: 8px 18px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 1rem;
-      color: #99f6e4;
-      margin-top: 5px;
-      border: 0.5px solid rgba(45, 212, 191, 0.3);
-    }
-
-    .confidence-ring {
-      margin-top: 16px;
+    /* TITLE SVG */
+    .wrapper {
+      margin-bottom: 18px;
       display: flex;
       justify-content: center;
     }
-
-    .conf-meter {
-      background: #0f172a;
-      padding: 6px 18px;
-      border-radius: 100px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      backdrop-filter: blur(4px);
+    .wrapper svg {
+      width: 100%;
+      height: 70px;
+      fill: none;
+    }
+    .wrapper text {
+      font-size: 34px;
+      font-weight: 600;
+      font-family: 'Orbitron', sans-serif;
+      fill: #0f172a;
+      stroke: #0f172a;
+      stroke-width: 0.6px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
-    /* dashboard card */
-    .dashboard-grid {
-      background: rgba(12, 20, 30, 0.6);
-      backdrop-filter: blur(10px);
-      border-radius: 32px;
-      padding: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+    /* card design — white glass */
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 18px 18px 20px;
+      margin: 16px 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 180, 0, 0.12);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(0, 0, 0, 0.02);
+    }
+
+    .period-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      color: #1e293b;
+      letter-spacing: -0.2px;
+    }
+    .period-label i {
+      margin-right: 8px;
+      color: #16a34a;
+      font-size: 1rem;
+    }
+
+    .period-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .period-input:focus {
+      border-color: #22c55e;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+    }
+
+    .result-section {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .result-section span:first-child {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #475569;
+    }
+    .big-text {
+      font-size: 42px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      background: #f8fafc;
+      padding: 6px 22px;
+      border-radius: 40px;
+    }
+    .opposite-number {
+      font-size: 18px;
+      font-weight: 600;
+      color: #16a34a;
+      background: #f0fdf4;
+      padding: 5px 16px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .dashboard-title {
-      font-size: 1.35rem;
+      font-size: 20px;
       font-weight: 700;
-      margin-bottom: 18px;
-      color: #e0f2fe;
+      margin-bottom: 16px;
+      color: #0f172a;
       display: flex;
       align-items: center;
       gap: 8px;
-      border-left: 4px solid #38bdf8;
-      padding-left: 14px;
+    }
+    .dashboard-title i {
+      color: #16a34a;
     }
 
-    .stats-row {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-
-    .stat-item {
-      background: rgba(0, 0, 0, 0.35);
-      flex: 1;
-      border-radius: 24px;
-      padding: 12px 6px;
-      text-align: center;
-      backdrop-filter: blur(4px);
-      transition: 0.2s;
-    }
-
-    .stat-value {
-      font-size: 28px;
-      font-weight: 800;
-      color: white;
-    }
-
-    .stat-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      color: #94a3b8;
-      letter-spacing: 1px;
-    }
-
-    .info-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .info-item {
+    .info-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px dashed rgba(100, 116, 139, 0.3);
-    }
-
-    .info-key {
+      padding: 11px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.95rem;
       font-weight: 500;
-      color: #9ca3af;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      color: #1e293b;
+    }
+    .info-row:last-child {
+      border-bottom: none;
+    }
+    .info-row span:first-child i {
+      width: 20px;
+      color: #16a34a;
+      margin-right: 6px;
     }
 
-    .info-value {
-      font-weight: 700;
-      color: #facc15;
-      background: rgba(250, 204, 21, 0.08);
+    .connected {
+      color: #16a34a;
+      font-weight: 600;
+      background: #f0fdf4;
       padding: 4px 12px;
       border-radius: 20px;
     }
 
-    .connected-badge {
-      background: #10b98120;
-      color: #34d399;
-      border-radius: 30px;
-      padding: 4px 12px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .footer-tele {
-      margin: 20px 0 15px;
+    .footer {
       text-align: center;
-      background: rgba(0, 0, 0, 0.4);
-      border-radius: 40px;
-      padding: 12px;
-      font-weight: 500;
-      color: #94a3b8;
-      font-size: 0.8rem;
-      backdrop-filter: blur(8px);
+      margin: 18px 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+      letter-spacing: 0.3px;
+      background: #f1f5f9;
+      padding: 10px;
+      border-radius: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 8px;
     }
 
-    /* history section */
-    .history-header {
+    .history-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      text-align: left;
+      color: #0f172a;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 28px 0 16px;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: #cbd5e1;
+      gap: 8px;
     }
 
     #historyContainer {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      max-height: 360px;
-      overflow-y: auto;
-      padding-right: 4px;
+      gap: 10px;
     }
 
-    .history-card-new {
-      background: rgba(21, 30, 48, 0.7);
-      backdrop-filter: blur(6px);
-      border-radius: 24px;
-      padding: 14px 16px;
+    .history-card {
+      background: #ffffff;
+      border-left: 5px solid;
+      padding: 14px 12px;
+      border-radius: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: 0.2s;
-      border-left: 6px solid;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      border: 1px solid #f1f5f9;
+      transition: 0.15s ease;
     }
 
-    .win-border { border-left-color: #10b981; background: linear-gradient(95deg, #10b98108, transparent); }
-    .loss-border { border-left-color: #f43f5e; background: linear-gradient(95deg, #f43f5e08, transparent); }
-    .pending-border { border-left-color: #eab308; background: linear-gradient(95deg, #eab30808, transparent); }
+    .green { border-left-color: #22c55e; background: #f9fef9; }
+    .red { border-left-color: #ef4444; background: #fef9f9; }
+    .yellow { border-left-color: #eab308; background: #fefce8; }
 
-    .history-info .period-tag {
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #e2e8f0;
-    }
-    .history-pred {
-      font-size: 0.75rem;
-      color: #9ca3af;
-    }
-    .result-icon {
-      font-size: 1.3rem;
-    }
-    .delete-btn {
+    .history-actions i {
+      margin-left: 12px;
       cursor: pointer;
-      color: #6b7280;
+      color: #64748b;
       transition: 0.2s;
-      padding: 6px;
     }
-    .delete-btn:hover { color: #ef4444; }
-
-    /* custom scroll */
-    #historyContainer::-webkit-scrollbar { width: 4px; }
-    #historyContainer::-webkit-scrollbar-track { background: #1e293b; border-radius: 10px; }
-    #historyContainer::-webkit-scrollbar-thumb { background: #5b21b6; border-radius: 10px; }
-
-    @keyframes pulseGlow {
-      0% { text-shadow: 0 0 0px rgba(168, 85, 247, 0);}
-      100% { text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);}
+    .history-actions i.fa-trash-alt:hover {
+      color: #ef4444;
     }
-    .glow-text {
-      animation: pulseGlow 1.8s infinite alternate;
+    .win-icon { color: #16a34a; font-size: 1.2rem; }
+    .loss-icon { color: #dc2626; font-size: 1.2rem; }
+    .spinner { color: #ca8a04; animation: spin 1s linear infinite; }
+
+    .confidence-badge {
+      background: #f1f5f9;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-left: 8px;
+      color: #0f172a;
+    }
+    .high-confidence { background: #dcfce7; color: #14532d; }
+    .medium-confidence { background: #fef9c3; color: #713f12; }
+    .low-confidence { background: #fee2e2; color: #7f1d1d; }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 450px) {
+      .big-text { font-size: 34px; }
+      .container { padding: 16px 12px; }
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <div class="wrapper">
+      <svg viewBox="0 0 400 70">
+        <text x="50%" y="52%" dy=".35em" text-anchor="middle">BN 02</text>
+      </svg>
+    </div>
 
-<div class="container">
-  <div class="title-block">
-    <div class="title-main">
-      <i class="fa-solid fa-crown"></i> BN LAST KING
-    </div>
-    <div class="title-badge">
-      <i class="fa-regular fa-gem"></i> UMBRA PROTOCOL • AI DRIVEN
-    </div>
-  </div>
-
-  <!-- PREDICTION CARD new design -->
-  <div class="glass-card">
-    <div class="period-header">
-      <span class="period-label-new"><i class="fa-regular fa-clock"></i> NEXT PERIOD</span>
-      <input type="text" id="periodDisplay" class="period-input-new" value="—" readonly>
-    </div>
-    <div class="prediction-glow">
-      <div class="prediction-big" id="predictionDisplay">—</div>
-      <div class="opposite-pill" id="oppositeNumberDisplay">
-        <i class="fa-solid fa-arrow-right-arrow-left"></i> Opposite —
+    <!-- PREDICTION CARD -->
+    <div class="card">
+      <div class="period-label"><i class="fa-solid fa-calendar-days"></i> Period</div>
+      <input type="text" id="periodDisplay" class="period-input" value="—" readonly />
+      <div class="result-section">
+        <span><i class="fa-solid fa-chart-bar"></i> Prediction</span>
+        <span class="big-text" id="predictionDisplay">—</span>
+        <span class="opposite-number" id="oppositeNumberDisplay">—</span>
+        <div id="confidenceDisplay" style="font-size: 13px; margin-top: 8px;"></div>
       </div>
     </div>
-    <div class="confidence-ring" id="confidenceDisplay">
-      <!-- dynamic confidence badge here -->
-    </div>
-  </div>
 
-  <!-- DASHBOARD with new layout -->
-  <div class="dashboard-grid">
-    <div class="dashboard-title">
-      <i class="fa-solid fa-chart-scatter"></i> LIVE METRICS
+    <!-- DASHBOARD CARD -->
+    <div class="card">
+      <div class="dashboard-title"><i class="fa-solid fa-gauge-high"></i> Analysis</div>
+      <div class="info-row">
+        <span><i class="fa-solid fa-percent"></i> Win Rate</span>
+        <span id="accuracy">0%</span>
+      </div>
+      <div class="info-row">
+        <span><i class="fa-solid fa-trophy"></i> Wins</span>
+        <span id="wins">0</span>
+      </div>
+      <div class="info-row">
+        <span><i class="fa-solid fa-skull"></i> Losses</span>
+        <span id="losses">0</span>
+      </div>
+      <div class="info-row">
+        <span><i class="fa-solid fa-chart-line"></i> Streak</span>
+        <span id="streak">0</span>
+      </div>
+      <div class="info-row">
+        <span><i class="fa-solid fa-brain"></i> AI Confidence</span>
+        <span id="aiConfidence">0%</span>
+      </div>
+      <div class="info-row">
+        <span><i class="fa-solid fa-server"></i> Server</span>
+        <span class="connected">Connected</span>
+      </div>
     </div>
-    <div class="stats-row">
-      <div class="stat-item"><div class="stat-value" id="wins">0</div><div class="stat-label">WINS</div></div>
-      <div class="stat-item"><div class="stat-value" id="losses">0</div><div class="stat-label">LOSSES</div></div>
-      <div class="stat-item"><div class="stat-value" id="accuracy">0%</div><div class="stat-label">WIN RATE</div></div>
+
+    <div class="footer">
+      <i class="fa-brands fa-telegram"></i> TELEGRAM @BN_OWNER
     </div>
-    <div class="info-list">
-      <div class="info-item"><span class="info-key"><i class="fa-solid fa-fire"></i> STREAK</span><span class="info-value" id="streak">0</span></div>
-      <div class="info-item"><span class="info-key"><i class="fa-solid fa-microchip"></i> AI CONFIDENCE</span><span class="info-value" id="aiConfidence">0%</span></div>
-      <div class="info-item"><span class="info-key"><i class="fa-solid fa-cloud"></i> STATUS</span><span class="connected-badge"><i class="fa-solid fa-link"></i> LIVE NEXUS</span></div>
-    </div>
-  </div>
 
-  <div class="footer-tele">
-    <i class="fa-brands fa-telegram fa-lg" style="color:#38bdf8"></i> @BN_OWNER • REAL-TIME PREDICTIONS
-  </div>
+    <div class="history-title"><i class="fa-solid fa-clock-rotate-left"></i> History</div>
+    <div id="historyContainer"></div>
 
-  <div class="history-header">
-    <i class="fa-solid fa-timeline"></i> LEGACY LOGS
+    <!-- subtle sound element -->
+    <audio id="winSound" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_c09f0033d3.mp3?filename=success-1-6297.mp3" preload="auto"></audio>
   </div>
-  <div id="historyContainer"></div>
-</div>
-
-<audio id="winSound" preload="auto" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_c09f0033d3.mp3?filename=success-1-6297.mp3"></audio>
 
 <script>
   (function() {
     let historyData = [];
     let lastFetchedPeriod = null;
+    let lastPrediction = null;
+    let lastOppositeNumber = null;
+    let globalPrediction = null;
     let streak = 0;
-    let aiConfidence = 62;
-    
+    let aiConfidence = 60; // base confidence
+
     const backupHeaders = {
-      "User-Agent": "Mozilla/5.0 (Linux; Android 12) Chrome/120.0.0.0 Mobile Safari/537.36",
+      "User-Agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36",
       "Referer": "https://hgnice.biz"
     };
 
-    // ----- AI Models (enhanced) -----
-    class PatternLearner {
-      analyze(history, windowSize = 5) {
-        if (!history.length) return null;
+    // ---- AI MODELS (lightweight) ----
+    class PatternAnalyzer {
+      analyze(history, seqLen = 5) {
+        if (!history || history.length < seqLen) return null;
         const valid = history.filter(h => h.result !== "-" && h.result !== undefined);
-        if (valid.length < windowSize + 1) return null;
-        const recent = valid.slice(0, windowSize).map(h => h.result >= 5 ? 'B' : 'S').join('');
-        let outcomes = [];
-        for (let i = 0; i <= valid.length - windowSize - 1; i++) {
-          let pattern = valid.slice(i, i + windowSize).map(h => h.result >= 5 ? 'B' : 'S').join('');
-          if (pattern === recent && i + windowSize < valid.length) {
-            outcomes.push(valid[i + windowSize].result >= 5 ? 'B' : 'S');
+        if (valid.length < seqLen) return null;
+        const recent = valid.slice(0, seqLen).map(h => h.result >= 5 ? 'B' : 'S');
+        const pattern = recent.join('');
+        let matches = [];
+        for (let i = seqLen; i < valid.length - 1; i++) {
+          const seq = valid.slice(i, i + seqLen).map(h => h.result >= 5 ? 'B' : 'S').join('');
+          if (seq === pattern && i + seqLen < valid.length) {
+            const nextVal = valid[i + seqLen].result;
+            matches.push(nextVal >= 5 ? 'B' : 'S');
           }
         }
-        if (!outcomes.length) return null;
-        const bigCount = outcomes.filter(v => v === 'B').length;
-        return bigCount / outcomes.length;
+        return matches.length ? matches : null;
       }
     }
 
-    class MarkovChain {
-      constructor() { this.BB = 0; this.BS = 0; this.SB = 0; this.SS = 0; this.total = 0; }
+    class MarkovPredictor {
+      constructor() {
+        this.transitions = { 'B->B': 0, 'B->S': 0, 'S->B': 0, 'S->S': 0 };
+        this.total = 0;
+      }
       update(history) {
-        const valid = history.filter(h => h.result !== "-");
+        const valid = history.filter(h => h.result !== "-" && h.result !== undefined);
         if (valid.length < 2) return;
         for (let i = 0; i < valid.length - 1; i++) {
-          let cur = valid[i].result >= 5 ? 'B' : 'S';
-          let nxt = valid[i+1].result >= 5 ? 'B' : 'S';
-          if (cur === 'B' && nxt === 'B') this.BB++;
-          if (cur === 'B' && nxt === 'S') this.BS++;
-          if (cur === 'S' && nxt === 'B') this.SB++;
-          if (cur === 'S' && nxt === 'S') this.SS++;
+          const cur = valid[i].result >= 5 ? 'B' : 'S';
+          const nxt = valid[i+1].result >= 5 ? 'B' : 'S';
+          this.transitions[`${cur}->${nxt}`] = (this.transitions[`${cur}->${nxt}`] || 0) + 1;
           this.total++;
         }
       }
       predict(lastState) {
-        if (this.total === 0 || !lastState) return { pred: "BIG", prob: 0.52 };
-        let bigProb = (lastState === 'B') ? (this.BB / (this.BB + this.BS || 1)) : (this.SB / (this.SB + this.SS || 1));
-        return { pred: bigProb >= 0.5 ? "BIG" : "SMALL", prob: bigProb };
+        if (this.total === 0 || !lastState) return { prediction: "BIG", prob: 0.5 };
+        const bProb = (this.transitions[`${lastState}->B`] || 0) / this.total;
+        const sProb = (this.transitions[`${lastState}->S`] || 0) / this.total;
+        return {
+          prediction: bProb >= sProb ? "BIG" : "SMALL",
+          prob: Math.max(bProb, sProb, 0.5)
+        };
       }
     }
 
-    const patternAnalyzer = new PatternLearner();
-    const markov = new MarkovChain();
+    const patternAnalyzer = new PatternAnalyzer();
+    const markov = new MarkovPredictor();
 
     function getOppositeNumber(prediction) {
-      const smallSet = [0, 1, 2, 3, 4];
-      const bigSet = [5, 6, 7, 8, 9];
-      let arr = prediction === "BIG" ? smallSet : bigSet;
+      const smallPool = [1, 2, 3, 4, 0];
+      const bigPool = [8, 9, 7, 6, 5];
+      let arr = prediction === "BIG" ? smallPool : bigPool;
       return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    function advancedPrediction() {
-      if (historyData.filter(h => h.result !== "-").length === 0) {
-        return { prediction: Math.random() > 0.48 ? "BIG" : "SMALL", confidence: 55 };
+    function advancedAIPredict() {
+      if (!historyData.length) {
+        return { prediction: Math.random() > 0.5 ? "BIG" : "SMALL", confidence: 51 };
       }
       markov.update(historyData.filter(h => h.result !== "-"));
-      const validHist = historyData.filter(h => h.result !== "-");
-      let lastState = null;
-      if (validHist.length) lastState = validHist[0].result >= 5 ? 'B' : 'S';
-      const markovRes = markov.predict(lastState);
-      
-      let patternBias = 0;
-      const patternScore = patternAnalyzer.analyze(validHist, 4);
-      if (patternScore !== null) patternBias = (patternScore - 0.5) * 0.7;
-      
-      let trendScore = 0;
-      const recentVals = validHist.slice(0, 4).map(h => h.result);
-      if (recentVals.length >= 3) {
-        let bigCount = recentVals.filter(v => v >= 5).length;
-        trendScore = (bigCount / recentVals.length - 0.5) * 0.5;
+      const validHistory = historyData.filter(h => h.result !== "-");
+      let lastResultState = null;
+      if (validHistory.length > 0) {
+        lastResultState = validHistory[0].result >= 5 ? 'B' : 'S';
       }
       
-      let antiStreak = 0;
-      if (Math.abs(streak) >= 2) {
-        antiStreak = (streak > 0 ? -0.22 : 0.22);
+      const markovPred = markov.predict(lastResultState);
+      let neuralScore = 0;
+      let patternVotes = null;
+      
+      // trend analysis
+      const lastThree = validHistory.slice(0, 3).map(h => h.result);
+      if (lastThree.length >= 2) {
+        let changes = 0;
+        for (let i = 0; i < lastThree.length - 1; i++) {
+          changes += (lastThree[i] >= 5 ? 1 : -1);
+        }
+        neuralScore = changes / (lastThree.length - 1);
       }
       
-      let finalScore = (markovRes.pred === "BIG" ? 0.3 : -0.3) + patternBias + trendScore + antiStreak;
-      let prediction = finalScore >= 0 ? "BIG" : "SMALL";
-      let confidence = 58 + Math.min(28, Math.floor(Math.abs(finalScore) * 30) + (patternScore !== null ? 7 : 0));
-      confidence = Math.min(93, Math.max(48, confidence));
+      const patternMatches = patternAnalyzer.analyze(validHistory, 5);
+      let patternDirection = 0;
+      if (patternMatches && patternMatches.length) {
+        const bigCount = patternMatches.filter(m => m === 'B').length;
+        patternDirection = (bigCount / patternMatches.length) - 0.5;
+      }
+      
+      let finalScore = neuralScore * 0.3 + patternDirection * 0.25 + (markovPred.prediction === "BIG" ? 0.2 : -0.2);
+      if (Math.abs(streak) >= 3) {
+        finalScore += (streak > 0 ? -0.25 : 0.25);
+      }
+      
+      const prediction = finalScore >= 0 ? "BIG" : "SMALL";
+      let confidence = 58 + Math.floor(Math.abs(finalScore) * 18) + (patternMatches ? 4 : 0);
+      confidence = Math.min(92, Math.max(48, confidence));
+      
       return { prediction, confidence };
     }
 
-    function updateStatsUI() {
+    function updateStats() {
       const wins = historyData.filter(i => i.resultStatus === "WIN").length;
       const losses = historyData.filter(i => i.resultStatus === "LOSS").length;
       const total = wins + losses;
       const accuracy = total > 0 ? ((wins / total) * 100).toFixed(1) : 0;
-      document.getElementById("wins").innerText = wins;
-      document.getElementById("losses").innerText = losses;
-      document.getElementById("accuracy").innerText = `${accuracy}%`;
-      let streakText = streak > 0 ? `🔥 W${streak}` : streak < 0 ? `❄️ L${Math.abs(streak)}` : '⚡ 0';
-      document.getElementById("streak").innerHTML = streakText;
-      document.getElementById("aiConfidence").innerText = `${aiConfidence}%`;
+      document.getElementById("wins").textContent = wins;
+      document.getElementById("losses").textContent = losses;
+      document.getElementById("accuracy").textContent = `${accuracy}%`;
+      document.getElementById("streak").textContent = streak > 0 ? `W${streak}` : streak < 0 ? `L${Math.abs(streak)}` : '0';
+      document.getElementById("aiConfidence").textContent = `${aiConfidence}%`;
     }
 
     function renderHistory() {
       const container = document.getElementById("historyContainer");
-      if (!container) return;
       container.innerHTML = historyData.map((item, idx) => {
-        let borderClass = item.resultStatus === "WIN" ? "win-border" : (item.resultStatus === "LOSS" ? "loss-border" : "pending-border");
-        let iconHtml = item.resultStatus === "WIN" ? '<i class="fa-solid fa-circle-check" style="color:#10b981;"></i>' : 
-                       (item.resultStatus === "LOSS" ? '<i class="fa-solid fa-circle-xmark" style="color:#f43f5e;"></i>' : 
-                       '<i class="fa-solid fa-hourglass-half" style="color:#eab308;"></i>');
-        let confidenceBadge = item.confidence ? `<span style="background:#2d3a5e; font-size:10px; padding:2px 8px; border-radius:30px; margin-left:8px;">${item.confidence}%</span>` : '';
+        let colorClass = item.resultStatus === "WIN" ? "green" : item.resultStatus === "LOSS" ? "red" : "yellow";
+        let iconClass = item.resultStatus === "WIN" ? "fa-check-circle win-icon" :
+                        item.resultStatus === "LOSS" ? "fa-xmark-circle loss-icon" : "fa-spinner spinner";
+        let confBadge = "";
+        if (item.confidence) {
+          let confClass = item.confidence >= 75 ? "high-confidence" : (item.confidence >= 60 ? "medium-confidence" : "low-confidence");
+          confBadge = `<span class="confidence-badge ${confClass}">${item.confidence}%</span>`;
+        }
         return `
-          <div class="history-card-new ${borderClass}">
+          <div class="history-card ${colorClass}">
             <div style="flex:1;">
-              <div class="period-tag">#P-${item.period} ${confidenceBadge}</div>
-              <div class="history-pred">${item.prediction} • opp ${item.oppositeNumber}</div>
-              <div class="history-pred" style="font-size:0.7rem;">🎲 result: ${item.result !== "-" ? item.result : "awaiting"}</div>
+              <div style="font-weight:600;">🔹 P-${item.period} ${confBadge}</div>
+              <div style="font-size:0.9rem;">${item.prediction} | 🔄 ${item.oppositeNumber}</div>
+              <div style="font-size:0.8rem; color:#475569;">🎲 ${item.result !== "-" ? item.result : "···"}</div>
             </div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <span class="result-icon">${iconHtml}</span>
-              <i class="fa-regular fa-trash-can delete-btn" onclick="window.deleteHistoryItem(${idx})"></i>
+            <div class="history-actions">
+              <i class="fa ${iconClass}"></i>
+              <i class="fa-solid fa-trash-alt" onclick="window.deleteHistoryItem(${idx})"></i>
             </div>
           </div>`;
       }).join("");
@@ -585,95 +485,85 @@
     window.deleteHistoryItem = function(index) {
       historyData.splice(index, 1);
       renderHistory();
-      updateStatsUI();
-      recalcStreakFromHistory();
+      updateStats();
     };
-
-    function recalcStreakFromHistory() {
-      let currentStreak = 0;
-      for (let i = 0; i < historyData.length; i++) {
-        if (historyData[i].resultStatus === "WIN") currentStreak = currentStreak > 0 ? currentStreak + 1 : 1;
-        else if (historyData[i].resultStatus === "LOSS") currentStreak = currentStreak < 0 ? currentStreak - 1 : -1;
-        else break;
-      }
-      streak = currentStreak;
-      updateStatsUI();
-    }
 
     async function fetchGameResult() {
       try {
         const ts = Date.now();
         const url = `https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?ts=${ts}`;
-        const resp = await fetch(url, { headers: backupHeaders });
-        const json = await resp.json();
-        if (json?.data?.list?.length) {
-          const first = json.data.list[0];
-          return { issueNumber: first.issueNumber, number: first.number };
+        const response = await fetch(url, { headers: backupHeaders });
+        const data = await response.json();
+        if (data?.data?.list?.length > 0) {
+          const latest = data.data.list[0];
+          return { issueNumber: latest.issueNumber, number: latest.number };
         }
         return null;
-      } catch(e) { console.warn("fetch issue", e); return null; }
+      } catch (e) {
+        console.warn("API fetch error", e);
+        return null;
+      }
     }
 
-    async function updatePredictionCycle() {
-      const live = await fetchGameResult();
-      if (!live || live.issueNumber === lastFetchedPeriod) return;
+    async function updatePrediction() {
+      const result = await fetchGameResult();
+      if (!result || result.issueNumber === lastFetchedPeriod) return;
 
-      // resolve pending if exists
+      // Update previous pending entry if exists
       if (historyData.length > 0 && historyData[0].resultStatus === "Pending") {
-        const actualNum = Number(live.number);
-        const actualType = actualNum >= 5 ? "BIG" : "SMALL";
-        const predicted = historyData[0].prediction;
-        const oppNumber = historyData[0].oppositeNumber;
-        const isWin = (actualType === predicted) || (actualNum === oppNumber);
-        historyData[0].result = actualNum;
+        const actualNumber = Number(result.number);
+        const actualResult = actualNumber >= 5 ? 'BIG' : 'SMALL';
+        const isWin = (actualResult === historyData[0].prediction) || (actualNumber == historyData[0].oppositeNumber);
+        
+        historyData[0].result = actualNumber;
         historyData[0].resultStatus = isWin ? "WIN" : "LOSS";
+        
         if (isWin) {
           streak = streak > 0 ? streak + 1 : 1;
           try { document.getElementById("winSound")?.play(); } catch(e) {}
-          aiConfidence = Math.min(92, aiConfidence + 5);
         } else {
           streak = streak < 0 ? streak - 1 : -1;
-          aiConfidence = Math.max(48, aiConfidence - 6);
         }
-        renderHistory();
-        updateStatsUI();
+        aiConfidence = isWin ? Math.min(92, aiConfidence + 4) : Math.max(45, aiConfidence - 7);
       }
 
-      // generate new prediction for next period
-      const aiOutcome = advancedPrediction();
-      const nextPred = aiOutcome.prediction;
-      const nextOpp = getOppositeNumber(nextPred);
-      aiConfidence = aiOutcome.confidence;
+      // Generate next prediction
+      const aiDecision = advancedAIPredict();
+      lastPrediction = aiDecision.prediction;
+      lastOppositeNumber = getOppositeNumber(lastPrediction);
+      aiConfidence = aiDecision.confidence;
+      globalPrediction = lastPrediction;
 
-      let nextPeriodFull = (BigInt(live.issueNumber) + 1n).toString();
-      let shortPeriod = nextPeriodFull.slice(-4);
+      let nextPeriodFull = (BigInt(result.issueNumber) + 1n).toString();
+      let nextPeriod = nextPeriodFull.slice(-4);
+
+      document.getElementById("periodDisplay").value = nextPeriod;
+      document.getElementById("predictionDisplay").innerText = globalPrediction;
+      document.getElementById("oppositeNumberDisplay").innerText = `↔ ${lastOppositeNumber}`;
       
-      document.getElementById("periodDisplay").value = shortPeriod;
-      document.getElementById("predictionDisplay").innerText = nextPred;
-      document.getElementById("oppositeNumberDisplay").innerHTML = `<i class="fa-solid fa-arrow-right-arrow-left"></i> Opposite ${nextOpp}`;
-      
-      let confHTML = `<div class="conf-meter"><i class="fa-solid fa-chart-simple"></i> AI confidence <strong style="color:#facc15; margin-left:6px;">${aiConfidence}%</strong>`;
-      confHTML += `<span style="margin-left:8px; width:6px; height:6px; background:${aiConfidence>70?'#10b981':'#eab308'}; border-radius:50%;"></span></div>`;
-      document.getElementById("confidenceDisplay").innerHTML = confHTML;
-      
+      const confEl = document.getElementById("confidenceDisplay");
+      let confClass = aiConfidence >= 75 ? "high-confidence" : (aiConfidence >= 60 ? "medium-confidence" : "low-confidence");
+      confEl.innerHTML = `<span class="confidence-badge ${confClass}" style="font-size:0.9rem;"><i class="fa-solid fa-brain"></i> AI ${aiConfidence}%</span>`;
+
       historyData.unshift({
-        period: shortPeriod,
-        prediction: nextPred,
-        oppositeNumber: nextOpp,
+        period: nextPeriod,
+        prediction: globalPrediction,
+        oppositeNumber: lastOppositeNumber,
         result: "-",
         resultStatus: "Pending",
         confidence: aiConfidence
       });
-      if (historyData.length > 22) historyData.pop();
+
+      if (historyData.length > 25) historyData.pop();
       
       renderHistory();
-      updateStatsUI();
-      lastFetchedPeriod = live.issueNumber;
+      updateStats();
+      lastFetchedPeriod = result.issueNumber;
     }
 
-    // initial call + interval 3.2 secs
-    updatePredictionCycle();
-    setInterval(updatePredictionCycle, 3200);
+    // initial call + interval
+    updatePrediction();
+    setInterval(updatePrediction, 3000);
   })();
 </script>
 </body>
