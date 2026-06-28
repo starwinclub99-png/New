@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
-  <title>BN LAST KING • PURE WHITE</title>
+  <title>BN02</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <style>
@@ -273,7 +273,7 @@
   <div class="container">
     <div class="wrapper">
       <svg viewBox="0 0 400 70">
-        <text x="50%" y="52%" dy=".35em" text-anchor="middle">BN 02</text>
+        <text x="50%" y="52%" dy=".35em" text-anchor="middle">BN 02K3</text>
       </svg>
     </div>
 
@@ -491,7 +491,7 @@
     async function fetchGameResult() {
       try {
         const ts = Date.now();
-        const url = `https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?ts=${ts}`;
+        const url = `https://draw.ar-lottery01.com/K3/K3_1M/GetHistoryIssuePage.json?ts={}`;
         const response = await fetch(url, { headers: backupHeaders });
         const data = await response.json();
         if (data?.data?.list?.length > 0) {
